@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<!-- ВНИМАНИЕ: кейс-пример. Заменить на реальные данные клиента перед публикацией. -->
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Кейс: Автосервис «Графит» — Мастерская Бизнеса</title>
+  <meta name="description" content="Кейс автосервиса «Графит»: Telegram-бот напоминает клиентам о ТО и записывает на свободный слот. +31% повторных визитов без обзвона руками.">
+  <meta property="og:title" content="Кейс: Автосервис «Графит» — +31% повторных визитов">
+  <meta property="og:description" content="Бот сам напоминает о ТО и записывает на удобное время. База клиентов перестала быть мёртвым грузом.">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ru_RU">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="preload" href="/assets/fonts/unbounded-cyrillic-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/golos-text-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <style>
+    /* — стили только страниц кейсов — */
+    .case-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 28px;
+      margin-top: clamp(20px, 3vw, 32px);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+    .case-meta .acid { color: var(--acid); }
+
+    .work-list { border-top: 1px solid var(--line); }
+    .work-item {
+      display: grid;
+      grid-template-columns: 72px 1fr;
+      gap: clamp(16px, 3vw, 48px);
+      padding: clamp(22px, 3vw, 40px) 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .work-item__idx {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: var(--acid);
+      padding-top: 4px;
+    }
+    .work-item__name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1.05rem, 1.7vw, 1.4rem);
+      text-transform: uppercase;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+    .work-item__text { color: var(--muted); font-size: 15.5px; max-width: 66ch; }
+    .work-item__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      margin-top: 14px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+    @media (max-width: 640px) {
+      .work-item { grid-template-columns: 1fr; gap: 10px; }
+    }
+
+    .shot-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: clamp(16px, 2vw, 28px);
+      margin-top: clamp(36px, 5vw, 64px);
+    }
+    @media (max-width: 760px) {
+      .shot-grid { grid-template-columns: 1fr; }
+    }
+    .shot-ph {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(to top right, transparent calc(50% - 0.5px), var(--line-soft) calc(50% - 0.5px), var(--line-soft) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+        linear-gradient(to bottom right, transparent calc(50% - 0.5px), var(--line-soft) calc(50% - 0.5px), var(--line-soft) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+        var(--card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .shot-ph__mark {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      padding: 10px 16px;
+    }
+    .shot-ph__id {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+
+    .res-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(16px, 2vw, 28px);
+    }
+    @media (max-width: 900px) {
+      .res-grid { grid-template-columns: 1fr; }
+    }
+    .res-cell {
+      border: 1px solid var(--line);
+      background: var(--card);
+      padding: clamp(28px, 3vw, 48px) clamp(22px, 2.6vw, 40px);
+    }
+    .res-cell__num {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(2.6rem, 4.6vw, 4.2rem);
+      line-height: 1;
+      color: var(--acid);
+      letter-spacing: -0.02em;
+    }
+    .res-cell__label {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 16px;
+      line-height: 1.6;
+    }
+    .res-cell--dim .res-cell__num {
+      color: transparent;
+      -webkit-text-stroke: 1.5px var(--text);
+    }
+    @supports not (-webkit-text-stroke: 1px black) {
+      .res-cell--dim .res-cell__num { color: var(--muted); }
+    }
+
+    .sub-head {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1rem, 1.4vw, 1.2rem);
+      text-transform: uppercase;
+      margin-top: clamp(48px, 7vw, 88px);
+    }
+    .delta-list { border-top: 1px solid var(--line); margin-top: 24px; }
+    .delta-row {
+      display: grid;
+      grid-template-columns: 1fr 40px 1fr;
+      gap: clamp(12px, 2.4vw, 40px);
+      align-items: center;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .delta-row__was { color: var(--dim); font-size: 15px; }
+    .delta-row__arr { font-family: var(--font-mono); color: var(--acid); text-align: center; }
+    .delta-row__now { color: var(--text); font-size: 15px; }
+    @media (max-width: 640px) {
+      .delta-row { grid-template-columns: 1fr; gap: 6px; }
+      .delta-row__arr { text-align: left; width: 20px; transform: rotate(90deg); }
+    }
+
+    .want {
+      border: 1px solid var(--acid);
+      background: var(--card);
+      padding: clamp(32px, 5vw, 72px);
+      display: grid;
+      grid-template-columns: 1.5fr auto;
+      gap: clamp(24px, 4vw, 64px);
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .want__title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(1.5rem, 3.4vw, 2.8rem);
+      text-transform: uppercase;
+      line-height: 1.05;
+    }
+    .want__sub { color: var(--muted); margin-top: 16px; max-width: 52ch; font-size: 15.5px; }
+    .want .mono-note { margin-top: 20px; color: var(--acid); }
+    @media (max-width: 900px) {
+      .want { grid-template-columns: 1fr; }
+    }
+
+    .case-nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--line);
+      margin-top: clamp(32px, 5vw, 64px);
+    }
+    .case-nav__link {
+      padding: clamp(22px, 3vw, 40px);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: background-color var(--t-base), color var(--t-base);
+    }
+    .case-nav__link--next {
+      border-left: 1px solid var(--line);
+      text-align: right;
+      align-items: flex-end;
+    }
+    .case-nav__dir {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--dim);
+      transition: color var(--t-base);
+    }
+    .case-nav__name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(0.95rem, 1.6vw, 1.35rem);
+      text-transform: uppercase;
+      line-height: 1.25;
+    }
+    .case-nav__link:hover { background: var(--acid); color: var(--on-acid); }
+    .case-nav__link:hover .case-nav__dir { color: rgba(9, 11, 9, 0.65); }
+    @media (max-width: 640px) {
+      .case-nav { grid-template-columns: 1fr; }
+      .case-nav__link--next {
+        border-left: none;
+        border-top: 1px solid var(--line);
+        text-align: left;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-box" aria-hidden="true"></div>
+
+  <!-- ============ НАВИГАЦИЯ ============ -->
+  <header class="nav">
+    <div class="container nav__inner">
+      <a class="nav__logo" href="/" aria-label="Мастерская Бизнеса — на главную">
+        МАСТЕРСКАЯ<span class="acid">*</span>БИЗНЕСА
+      </a>
+      <nav class="nav__links" aria-label="Основная навигация">
+        <a class="nav__link" href="/services">Услуги</a>
+        <a class="nav__link" href="/cases">Кейсы</a>
+        <a class="nav__link" href="/about">О нас</a>
+        <a class="btn btn-acid nav__cta" href="/#zayavka">Бесплатный разбор</a>
+      </nav>
+      <button class="nav__burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Мобильное меню -->
+  <div class="mobile-menu" id="mobile-menu">
+    <nav aria-label="Мобильная навигация">
+      <a class="mobile-menu__link" href="/services"><span class="idx">01</span>Услуги</a>
+      <a class="mobile-menu__link" href="/cases"><span class="idx">02</span>Кейсы</a>
+      <a class="mobile-menu__link" href="/about"><span class="idx">03</span>О нас</a>
+      <a class="mobile-menu__link" href="/#zayavka"><span class="idx">04</span>Контакты</a>
+    </nav>
+    <div class="mobile-menu__foot">
+      <a class="btn btn-acid" href="/#zayavka">Забрать бесплатный разбор</a>
+      <p class="mono-note">TELEGRAM: @masterskaya_biz</p>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- ============ ШАПКА КЕЙСА ============ -->
+    <div class="page-head container">
+      <nav class="page-head__crumbs" aria-label="Хлебные крошки">
+        <a href="/">Главная</a>
+        <span class="sep" aria-hidden="true">—</span>
+        <a href="/cases">Кейсы</a>
+        <span class="sep" aria-hidden="true">—</span>
+        <span class="cur">Автосервис «Графит»</span>
+      </nav>
+      <h1 class="page-head__title reveal">Автосервис <span class="acid">«Графит»</span></h1>
+      <p class="case-meta" aria-label="Параметры проекта">
+        <span>[НИША: АВТОСЕРВИС]</span>
+        <span>[СРОК: <span class="acid">2 НЕДЕЛИ</span>]</span>
+        <span>[СТЕК: TG-БОТ + БАЗА]</span>
+        <span>[ПОДДЕРЖКА: АБОНЕНТКА]</span>
+      </p>
+      <p class="page-head__lead lead reveal" data-delay="0.1">
+        Сотни клиентов заехали один раз и пропали — база лежала в Excel мёртвым
+        грузом. Собрали бота, который сам напоминает о ТО и записывает
+        на свободный слот: <strong>повторных визитов стало на 31% больше</strong>,
+        обзвон руками больше не нужен.
+      </p>
+    </div>
+
+    <!-- ============ 01 ИСХОДНАЯ СИТУАЦИЯ ============ -->
+    <section class="section" id="situaciya">
+      <div class="container">
+        <div class="sec-head">
+          <p class="sec-tag">01 — Исходная ситуация</p>
+          <h2 class="sec-title reveal">Точка А: база есть, толку <span class="outline">нет</span></h2>
+        </div>
+        <div class="pain-grid" data-stagger>
+          <article class="pain-card">
+            <span class="pain-card__num">ДО_01 // EXCEL</span>
+            <h3 class="pain-card__title">База клиентов — файл «на всякий случай»</h3>
+            <p class="pain-card__text">
+              Имена, телефоны, машины — всё было. Не было одного: способа
+              превратить этот файл в повторные визиты.
+            </p>
+            <span class="pain-card__ghost" aria-hidden="true">01</span>
+          </article>
+          <article class="pain-card">
+            <span class="pain-card__num">ДО_02 // ОБЗВОН</span>
+            <h3 class="pain-card__title">Обзвон бросили после первой сотни</h3>
+            <p class="pain-card__text">
+              Пробовали напоминать о ТО по телефону. Мастер-приёмщик звонил
+              между машинами, попадал на «перезвоните позже» — и не перезванивал.
+            </p>
+            <span class="pain-card__ghost" aria-hidden="true">02</span>
+          </article>
+          <article class="pain-card">
+            <span class="pain-card__num">ДО_03 // ПОЛОМКА</span>
+            <h3 class="pain-card__title">Клиент приезжал, когда уже сломалось</h3>
+            <p class="pain-card__text">
+              Про плановое ТО никто не напоминал — люди вспоминали о сервисе
+              по стуку в подвеске. Ремонт дороже, клиент злее, загрузка рваная.
+            </p>
+            <span class="pain-card__ghost" aria-hidden="true">03</span>
+          </article>
+          <article class="pain-card">
+            <span class="pain-card__num">ДО_04 // ТРУБКА</span>
+            <h3 class="pain-card__title">Запись — по телефону между подъёмниками</h3>
+            <p class="pain-card__text">
+              Тот же мастер-приёмщик и чинил, и записывал. Звонок в неудобный
+              момент — потерянная запись.
+            </p>
+            <span class="pain-card__ghost" aria-hidden="true">04</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 02 ЧТО СДЕЛАЛИ ============ -->
+    <section class="section" id="raboty">
+      <div class="container">
+        <div class="sec-head">
+          <p class="sec-tag">02 — Что сделали</p>
+          <h2 class="sec-title reveal">Бот, который возвращает <span class="acid">клиентов</span></h2>
+        </div>
+        <div class="work-list" data-stagger>
+          <div class="work-item">
+            <span class="work-item__idx">/01</span>
+            <div>
+              <h3 class="work-item__name">Перенесли базу из Excel</h3>
+              <p class="work-item__text">
+                Каждый клиент — карточка: авто, пробег, дата последнего визита,
+                вид работ. С этого момента база не «лежит», а запускает сценарии
+                напоминаний.
+              </p>
+              <p class="work-item__tags"><span>[АВТО + ПРОБЕГ + ИСТОРИЯ]</span></p>
+            </div>
+          </div>
+          <div class="work-item">
+            <span class="work-item__idx">/02</span>
+            <div>
+              <h3 class="work-item__name">Три сценария напоминаний</h3>
+              <p class="work-item__text">
+                ТО по интервалу — от даты последнего визита и типичного пробега.
+                Сезонный — смена резины весной и осенью. И «руки не дошли» —
+                для тех, кто записался, но перенёс или отменил.
+              </p>
+              <p class="work-item__tags"><span>[ТО ПО ИНТЕРВАЛУ]</span><span>[СЕЗОН: РЕЗИНА]</span><span>[ВЕРНУТЬ ОТМЕНУ]</span></p>
+            </div>
+          </div>
+          <div class="work-item">
+            <span class="work-item__idx">/03</span>
+            <div>
+              <h3 class="work-item__name">Запись в два тапа</h3>
+              <p class="work-item__text">
+                Под каждым напоминанием — кнопка «Записаться»: выбор дня, выбор
+                времени из свободных слотов, подтверждение в тот же чат.
+                Без звонков и «я вам перезвоню».
+              </p>
+              <p class="work-item__tags"><span>[КНОПКА ПОД НАПОМИНАНИЕМ]</span><span>[СЛОТЫ ПО ЗАГРУЗКЕ]</span></p>
+            </div>
+          </div>
+          <div class="work-item">
+            <span class="work-item__idx">/04</span>
+            <div>
+              <h3 class="work-item__name">Рабочий чат для приёмки</h3>
+              <p class="work-item__text">
+                Записи, переносы и отмены падают мастеру-приёмщику в Telegram.
+                Телефон перестал быть узким местом: трубку можно не брать,
+                записи всё равно идут.
+              </p>
+              <p class="work-item__tags"><span>[ЗАПИСИ БЕЗ ЗВОНКОВ]</span></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TODO: заменить плейсхолдеры на реальные скриншоты проекта -->
+        <div class="shot-grid" data-stagger>
+          <figure class="shot-ph">
+            <span class="shot-ph__id">ЭКРАН 01 / НАПОМИНАНИЕ О ТО</span>
+            <span class="shot-ph__mark">[СКРИНШОТ: ЗАМЕНИТЬ]</span>
+          </figure>
+          <figure class="shot-ph">
+            <span class="shot-ph__id">ЭКРАН 02 / ЗАПИСЬ В ДВА ТАПА</span>
+            <span class="shot-ph__mark">[СКРИНШОТ: ЗАМЕНИТЬ]</span>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 03 РЕЗУЛЬТАТ ============ -->
+    <section class="section" id="rezultat">
+      <div class="container">
+        <div class="sec-head">
+          <p class="sec-tag">03 — Результат</p>
+          <h2 class="sec-title reveal">База начала <span class="acid">работать</span></h2>
+        </div>
+        <div class="res-grid" data-stagger>
+          <div class="res-cell">
+            <span class="res-cell__num" data-count="31" data-prefix="+" data-suffix="%">+0%</span>
+            <p class="res-cell__label">повторных визитов — по учёту сервиса, сравнение месяц к месяцу</p>
+          </div>
+          <div class="res-cell res-cell--dim">
+            <span class="res-cell__num" data-count="3">0</span>
+            <p class="res-cell__label">сценария напоминаний работают без участия людей — ТО, сезон, возврат отмен</p>
+          </div>
+          <div class="res-cell res-cell--dim">
+            <span class="res-cell__num" data-count="2">0</span>
+            <p class="res-cell__label">недели от брифа до запуска — база, бот и напоминания вместе</p>
+          </div>
+        </div>
+
+        <h3 class="sub-head reveal">Что изменилось в процессах</h3>
+        <div class="delta-list">
+          <div class="delta-row">
+            <span class="delta-row__was">База в Excel «на всякий случай»</span>
+            <span class="delta-row__arr" aria-hidden="true">→</span>
+            <span class="delta-row__now">База запускает напоминания и возвращает клиентов</span>
+          </div>
+          <div class="delta-row">
+            <span class="delta-row__was">Обзвон руками, когда есть время</span>
+            <span class="delta-row__arr" aria-hidden="true">→</span>
+            <span class="delta-row__now">Напоминания уходят сами, по графику каждого клиента</span>
+          </div>
+          <div class="delta-row">
+            <span class="delta-row__was">Клиент приезжал, когда сломалось</span>
+            <span class="delta-row__arr" aria-hidden="true">→</span>
+            <span class="delta-row__now">Приезжает по регламенту ТО — загрузка ровнее, чеки предсказуемее</span>
+          </div>
+          <div class="delta-row">
+            <span class="delta-row__was">Запись по телефону между подъёмниками</span>
+            <span class="delta-row__arr" aria-hidden="true">→</span>
+            <span class="delta-row__now">Бот записывает сам, приёмщик только подтверждает</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA + НАВИГАЦИЯ ПО КЕЙСАМ ============ -->
+    <section class="section">
+      <div class="container">
+        <div class="want reveal">
+          <div>
+            <h2 class="want__title">Хотите <span class="acid">так же?</span></h2>
+            <p class="want__sub">
+              30 минут разбора — и вы знаете, сколько клиентов из вашей базы
+              можно вернуть и что для этого нужно. Демо покажем до оплаты.
+            </p>
+            <p class="mono-note">[РАЗБОР: 30 МИН / БЕСПЛАТНО / БЕЗ ОБЯЗАТЕЛЬСТВ]</p>
+          </div>
+          <a class="btn btn-acid" href="/#zayavka" data-magnetic>Забрать бесплатный разбор <span class="arr" aria-hidden="true">→</span></a>
+        </div>
+
+        <nav class="case-nav" aria-label="Навигация по кейсам">
+          <a class="case-nav__link" href="/cases/english">
+            <span class="case-nav__dir">← Предыдущий кейс</span>
+            <span class="case-nav__name">Школа английского Speak Up</span>
+          </a>
+          <a class="case-nav__link case-nav__link--next" href="/cases/barbershop">
+            <span class="case-nav__dir">Следующий кейс →</span>
+            <span class="case-nav__name">Барбершоп «Браво»</span>
+          </a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ ФУТЕР ============ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a class="nav__logo" href="/">МАСТЕРСКАЯ<span class="acid">*</span>БИЗНЕСА</a>
+          <p>Собираем машины продаж из сайтов, ботов и ИИ. Для малого бизнеса, который хочет расти, а не разбираться в технологиях.</p>
+        </div>
+        <div class="footer__col">
+          <p class="footer__head">Навигация</p>
+          <ul>
+            <li><a class="footer__link" href="/services">Услуги</a></li>
+            <li><a class="footer__link" href="/cases">Кейсы</a></li>
+            <li><a class="footer__link" href="/about">О нас</a></li>
+            <li><a class="footer__link" href="/#zayavka">Оставить заявку</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <p class="footer__head">Контакты</p>
+          <ul>
+            <li><a class="footer__link" href="https://t.me/masterskaya_biz" target="_blank" rel="noopener">Telegram: @masterskaya_biz</a></li>
+            <li><a class="footer__link" href="mailto:hello@masterskaya.biz">hello@masterskaya.biz</a></li>
+            <li><a class="footer__link" href="https://t.me/masterskaya_channel" target="_blank" rel="noopener">Telegram-канал</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer__wordmark" aria-hidden="true">Мастерская</p>
+      <div class="footer__bottom">
+        <span>© <span data-year>2026</span> Мастерская Бизнеса</span>
+        <span>
+          <a href="/privacy">Политика конфиденциальности</a>
+          &nbsp;·&nbsp;
+          <a href="/terms">Оферта</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/vendor/gsap.min.js"></script>
+  <script src="/assets/js/vendor/ScrollTrigger.min.js"></script>
+  <script src="/assets/js/main.js"></script>
+</body>
+</html>

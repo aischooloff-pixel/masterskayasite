@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<!-- ВНИМАНИЕ: кейс-пример. Заменить на реальные данные клиента перед публикацией. -->
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Кейс: Школа английского Speak Up — Мастерская Бизнеса</title>
+  <meta name="description" content="Кейс онлайн-школы Speak Up: лендинг + ИИ-менеджер с ответом за 10 секунд. +47 заявок в первый месяц, цена заявки упала на 38%.">
+  <meta property="og:title" content="Кейс: Speak Up — +47 заявок в первый месяц">
+  <meta property="og:description" content="Лендинг + ИИ-менеджер, который отвечает за 10 секунд и дожимает до пробного урока. Цена заявки −38%.">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ru_RU">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="preload" href="/assets/fonts/unbounded-cyrillic-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/golos-text-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <style>
+    /* — стили только страниц кейсов — */
+    .case-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 28px;
+      margin-top: clamp(20px, 3vw, 32px);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+    .case-meta .acid { color: var(--acid); }
+
+    .work-list { border-top: 1px solid var(--line); }
+    .work-item {
+      display: grid;
+      grid-template-columns: 72px 1fr;
+      gap: clamp(16px, 3vw, 48px);
+      padding: clamp(22px, 3vw, 40px) 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .work-item__idx {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: var(--acid);
+      padding-top: 4px;
+    }
+    .work-item__name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1.05rem, 1.7vw, 1.4rem);
+      text-transform: uppercase;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+    .work-item__text { color: var(--muted); font-size: 15.5px; max-width: 66ch; }
+    .work-item__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      margin-top: 14px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+    @media (max-width: 640px) {
+      .work-item { grid-template-columns: 1fr; gap: 10px; }
+    }
+
+    .shot-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: clamp(16px, 2vw, 28px);
+      margin-top: clamp(36px, 5vw, 64px);
+    }
+    @media (max-width: 760px) {
+      .shot-grid { grid-template-columns: 1fr; }
+    }
+    .shot-ph {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(to top right, transparent calc(50% - 0.5px), var(--line-soft) calc(50% - 0.5px), var(--line-soft) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+        linear-gradient(to bottom right, transparent calc(50% - 0.5px), var(--line-soft) calc(50% - 0.5px), var(--line-soft) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+        var(--card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .shot-ph__mark {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      padding: 10px 16px;
+    }
+    .shot-ph__id {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+
+    .res-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(16px, 2vw, 28px);
+    }
+    @media (max-width: 900px) {
+      .res-grid { grid-template-columns: 1fr; }
+    }
+    .res-cell {
+      border: 1px solid var(--line);
+      background: var(--card);
+      padding: clamp(28px, 3vw, 48px) clamp(22px, 2.6vw, 40px);
+    }
+    .res-cell__num {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(2.6rem, 4.6vw, 4.2rem);
+      line-height: 1;
+      color: var(--acid);
+      letter-spacing: -0.02em;
+    }
+    .res-cell__label {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 16px;
+      line-height: 1.6;
+    }
+    .res-cell--dim .res-cell__num {
+      color: transparent;
+      -webkit-text-stroke: 1.5px var(--text);
+    }
+    @supports not (-webkit-text-stroke: 1px black) {
+      .res-cell--dim .res-cell__num { color: var(--muted); }
+    }
+
+    .sub-head {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1rem, 1.4vw, 1.2rem);
+      text-transform: uppercase;
+      margin-top: clamp(48px, 7vw, 88px);
+    }
+    .delta-list { border-top: 1px solid var(--line); margin-top: 24px; }
+    .delta-row {
+      display: grid;
+      grid-template-columns: 1fr 40px 1fr;
+      gap: clamp(12px, 2.4vw, 40px);
+      align-items: center;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .delta-row__was { color: var(--dim); font-size: 15px; }
+    .delta-row__arr { font-family: var(--font-mono); color: var(--acid); text-align: center; }
+    .delta-row__now { color: var(--text); font-size: 15px; }
+    @media (max-width: 640px) {
+      .delta-row { grid-template-columns: 1fr; gap: 6px; }
+      .delta-row__arr { text-align: left; width: 20px; transform: rotate(90deg); }
+    }
+
+    .want {
+      border: 1px solid var(--acid);
+      background: var(--card);
+      padding: clamp(32px, 5vw, 72px);
+      display: grid;
+      grid-template-columns: 1.5fr auto;
+      gap: clamp(24px, 4vw, 64px);
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .want__title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(1.5rem, 3.4vw, 2.8rem);
+      text-transform: uppercase;
+      line-height: 1.05;
+    }
+    .want__sub { color: var(--muted); margin-top: 16px; max-width: 52ch; font-size: 15.5px; }
+    .want .mono-note { margin-top: 20px; color: var(--acid); }
+    @media (max-width: 900px) {
+      .want { grid-template-columns: 1fr; }
+    }
+
+    .case-nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--line);
+      margin-top: clamp(32px, 5vw, 64px);
+    }
+    .case-nav__link {
+      padding: clamp(22px, 3vw, 40px);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: background-color var(--t-base), color var(--t-base);
+    }
+    .case-nav__link--next {
+      border-left: 1px solid var(--line);
+      text-align: right;
+      align-items: flex-end;
+    }
+    .case-nav__dir {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--dim);
+      transition: color var(--t-base);
+    }
+    .case-nav__name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(0.95rem, 1.6vw, 1.35rem);
+      text-transform: uppercase;
+      line-height: 1.25;
+    }
+    .case-nav__link:hover { background: var(--acid); color: var(--on-acid); }
+    .case-nav__link:hover .case-nav__dir { color: rgba(9, 11, 9, 0.65); }
+    @media (max-width: 640px) {
+      .case-nav { grid-template-columns: 1fr; }
+      .case-nav__link--next {
+        border-left: none;
+        border-top: 1px solid var(--line);
+        text-align: left;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-box" aria-hidden="true"></div>
+
+  <!-- ============ НАВИГАЦИЯ ============ -->
+  <header class="nav">
+    <div class="container nav__inner">
+      <a class="nav__logo" href="/" aria-label="Мастерская Бизнеса — на главную">
+        МАСТЕРСКАЯ<span class="acid">*</span>БИЗНЕСА
+      </a>
+      <nav class="nav__links" aria-label="Основная навигация">
+        <a class="nav__link" href="/services">Услуги</a>
+        <a class="nav__link" href="/cases">Кейсы</a>
+        <a class="nav__link" href="/about">О нас</a>
+        <a class="btn btn-acid nav__cta" href="/#zayavka">Бесплатный разбор</a>
+      </nav>
+      <button class="nav__burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Мобильное меню -->
+  <div class="mobile-menu" id="mobile-menu">
+    <nav aria-label="Мобильная навигация">
+      <a class="mobile-menu__link" href="/services"><span class="idx">01</span>Услуги</a>
+      <a class="mobile-menu__link" href="/cases"><span class="idx">02</span>Кейсы</a>
+      <a class="mobile-menu__link" href="/about"><span class="idx">03</span>О нас</a>
+      <a class="mobile-menu__link" href="/#zayavka"><span class="idx">04</span>Контакты</a>
+    </nav>
+    <div class="mobile-menu__foot">
+      <a class="btn btn-acid" href="/#zayavka">Забрать бесплатный разбор</a>
+      <p class="mono-note">TELEGRAM: @masterskaya_biz</p>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- ============ ШАПКА КЕЙСА ============ -->
+    <div class="page-head container">
+      <nav class="page-head__crumbs" aria-label="Хлебные крошки">
+        <a href="/">Главная</a>
+        <span class="sep" aria-hidden="true">—</span>
+        <a href="/cases">Кейсы</a>
+        <span class="sep" aria-hidden="true">—</span>
+        <span class="cur">Школа Speak Up</span>
+      </nav>
+      <h1 class="page-head__title reveal">Школа английского <span class="acid">Speak Up</span></h1>
+      <p class="case-meta" aria-label="Параметры проекта">
+        <span>[НИША: ОНЛАЙН-ШКОЛА]</span>
+        <span>[СРОК: <span class="acid">4 НЕДЕЛИ</span>]</span>
+        <span>[СТЕК: ЛЕНДИНГ + ИИ-МЕНЕДЖЕР]</span>
+        <span>[ПОДДЕРЖКА: АБОНЕНТКА]</span>
+      </p>
+      <p class="page-head__lead lead reveal" data-delay="0.1">
+        Реклама приводила людей, а отвечать им было некому: преподаватель разбирал
+        сообщения между уроками. Поставили лендинг и ИИ-менеджера с ответом
+        за 10 секунд: <strong>+47 заявок в первый месяц</strong>, цена заявки
+        упала на 38%.
+      </p>
+    </div>
+
+    <!-- ============ 01 ИСХОДНАЯ СИТУАЦИЯ ============ -->
+    <section class="section" id="situaciya">
+      <div class="container">
+        <div class="sec-head">
+          <p class="sec-tag">01 — Исходная ситуация</p>
+          <h2 class="sec-title reveal">Точка А: лиды остывали <span class="outline">часами</span></h2>
+        </div>
+        <div class="pain-grid" data-stagger>
+          <article class="pain-card">
+            <span class="pain-card__num">ДО_01 // ПОСАДКА</span>
+            <h3 class="pain-card__title">Реклама вела на страницу в соцсети</h3>
+            <p class="pain-card__text">
+              Трафик покупали, а приземлять было некуда: ни оффера, ни цен,
+              ни формы. Человек листал ленту и уходил.
+            </p>
+            <span class="pain-card__ghost" aria-hidden="true">01</span>
+          </article>
+          <article class="pain-card">
+            <span class="pain-card__num">ДО_02 // ОТВЕТ</span>
+            <h3 class="pain-card__title">Менеджер и преподаватель — один человек</h3>
+            <p class="pain-card__text">
+              Сообщения разбирались между уроками. Пока доходили руки, человек
+              уже записался на пробный в школу, которая ответила первой.
+            </p>
+            <span class="pain-card__ghost" aria-hidden="true">02</span>
+          </article>
+          <article class="pain-card">
+            <span class="pain-card__num">ДО_03 // ЦЕНА</span>
+            <h3 class="pain-card__title">«Сколько стоит?» — и тишина</h3>
+            <p class="pain-card__text">
+              Цены нигде не публиковались. Половина диалогов обрывалась на первом
+              же вопросе, потому что ответ приходил слишком поздно.
+            </p>
+            <span class="pain-card__ghost" aria-hidden="true">03</span>
+          </article>
+          <article class="pain-card">
+            <span class="pain-card__num">ДО_04 // ПОЯСА</span>
+            <h3 class="pain-card__title">Ночные заявки ждали утра</h3>
+            <p class="pain-card__text">
+              Ученики — из разных часовых поясов. Заявка, написанная в час ночи
+              по Москве, получала ответ к полудню. Для лида это вечность.
+            </p>
+            <span class="pain-card__ghost" aria-hidden="true">04</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 02 ЧТО СДЕЛАЛИ ============ -->
+    <section class="section" id="raboty">
+      <div class="container">
+        <div class="sec-head">
+          <p class="sec-tag">02 — Что сделали</p>
+          <h2 class="sec-title reveal">Лендинг + ИИ, который отвечает <span class="acid">первым</span></h2>
+        </div>
+        <div class="work-list" data-stagger>
+          <div class="work-item">
+            <span class="work-item__idx">/01</span>
+            <div>
+              <h3 class="work-item__name">Лендинг под одну цель</h3>
+              <p class="work-item__text">
+                Всё ведёт к записи на пробный урок: оффер на первом экране, программа
+                по уровням, преподаватели, цены без «уточняйте в директе»,
+                форма из двух полей. Ни одного экрана «о нашей миссии».
+              </p>
+              <p class="work-item__tags"><span>[ЦЕЛЬ: ПРОБНЫЙ УРОК]</span><span>[ФОРМА: 2 ПОЛЯ]</span></p>
+            </div>
+          </div>
+          <div class="work-item">
+            <span class="work-item__idx">/02</span>
+            <div>
+              <h3 class="work-item__name">ИИ-менеджер в Telegram</h3>
+              <p class="work-item__text">
+                Отвечает на новую заявку за 10 секунд в любое время суток. Знает
+                программу, цены и расписание. Задаёт три вопроса — уровень, цель,
+                удобное время — и сразу предлагает слот пробного урока.
+              </p>
+              <p class="work-item__tags"><span>[ОТВЕТ: ≤10 СЕК]</span><span>[3 ВОПРОСА → СЛОТ]</span></p>
+            </div>
+          </div>
+          <div class="work-item">
+            <span class="work-item__idx">/03</span>
+            <div>
+              <h3 class="work-item__name">Сценарий дожима</h3>
+              <p class="work-item__text">
+                Если человек прочитал и ушёл — через сутки бот возвращается
+                с коротким тестом на уровень языка. Тест втягивает: досчитав
+                до результата, человек уже наполовину записался.
+              </p>
+              <p class="work-item__tags"><span>[НАПОМИНАНИЕ: +24 Ч]</span><span>[МИНИ-ТЕСТ НА УРОВЕНЬ]</span></p>
+            </div>
+          </div>
+          <div class="work-item">
+            <span class="work-item__idx">/04</span>
+            <div>
+              <h3 class="work-item__name">Передача живому человеку</h3>
+              <p class="work-item__text">
+                Тёплый диалог падает администратору уже с собранными ответами:
+                уровень, цель, время. Осталось подтвердить урок, а не выяснять
+                всё заново.
+              </p>
+              <p class="work-item__tags"><span>[АНКЕТА СОБРАНА БОТОМ]</span></p>
+            </div>
+          </div>
+          <div class="work-item">
+            <span class="work-item__idx">/05</span>
+            <div>
+              <h3 class="work-item__name">Аналитика до заявки</h3>
+              <p class="work-item__text">
+                UTM-метки проходят от клика до диалога: видно, какое объявление
+                приносит заявки и по какой цене. Слабые связки отключили —
+                отсюда и минус 38% в цене заявки.
+              </p>
+              <p class="work-item__tags"><span>[UTM ДО ДИАЛОГА]</span><span>[ЦЕНА КАЖДОЙ ЗАЯВКИ]</span></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TODO: заменить плейсхолдеры на реальные скриншоты проекта -->
+        <div class="shot-grid" data-stagger>
+          <figure class="shot-ph">
+            <span class="shot-ph__id">ЭКРАН 01 / ПЕРВЫЙ ЭКРАН ЛЕНДИНГА</span>
+            <span class="shot-ph__mark">[СКРИНШОТ: ЗАМЕНИТЬ]</span>
+          </figure>
+          <figure class="shot-ph">
+            <span class="shot-ph__id">ЭКРАН 02 / ДИАЛОГ ИИ-МЕНЕДЖЕРА</span>
+            <span class="shot-ph__mark">[СКРИНШОТ: ЗАМЕНИТЬ]</span>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 03 РЕЗУЛЬТАТ ============ -->
+    <section class="section" id="rezultat">
+      <div class="container">
+        <div class="sec-head">
+          <p class="sec-tag">03 — Результат</p>
+          <h2 class="sec-title reveal">Первый ответ — быстрее <span class="acid">конкурентов</span></h2>
+        </div>
+        <div class="res-grid" data-stagger>
+          <div class="res-cell">
+            <span class="res-cell__num" data-count="47" data-prefix="+">+0</span>
+            <p class="res-cell__label">заявок в первый месяц после запуска — по данным CRM школы</p>
+          </div>
+          <div class="res-cell">
+            <span class="res-cell__num" data-count="38" data-prefix="−" data-suffix="%">−0%</span>
+            <p class="res-cell__label">цена заявки — слабые рекламные связки отключены по аналитике</p>
+          </div>
+          <div class="res-cell res-cell--dim">
+            <span class="res-cell__num" data-count="10">0</span>
+            <p class="res-cell__label">секунд — максимум на первый ответ новому лиду, в любое время суток</p>
+          </div>
+        </div>
+
+        <h3 class="sub-head reveal">Что изменилось в процессах</h3>
+        <div class="delta-list">
+          <div class="delta-row">
+            <span class="delta-row__was">Ответ «когда освободится преподаватель»</span>
+            <span class="delta-row__arr" aria-hidden="true">→</span>
+            <span class="delta-row__now">ИИ отвечает за 10 секунд, днём и ночью</span>
+          </div>
+          <div class="delta-row">
+            <span class="delta-row__was">Диалог обрывался на «сколько стоит?»</span>
+            <span class="delta-row__arr" aria-hidden="true">→</span>
+            <span class="delta-row__now">Бот называет цены сразу и ведёт к пробному уроку</span>
+          </div>
+          <div class="delta-row">
+            <span class="delta-row__was">Ночные заявки ждали утра</span>
+            <span class="delta-row__arr" aria-hidden="true">→</span>
+            <span class="delta-row__now">Часовой пояс ученика больше не имеет значения</span>
+          </div>
+          <div class="delta-row">
+            <span class="delta-row__was">Бюджет уходил «куда-то в рекламу»</span>
+            <span class="delta-row__arr" aria-hidden="true">→</span>
+            <span class="delta-row__now">Видна цена заявки по каждому объявлению</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA + НАВИГАЦИЯ ПО КЕЙСАМ ============ -->
+    <section class="section">
+      <div class="container">
+        <div class="want reveal">
+          <div>
+            <h2 class="want__title">Хотите <span class="acid">так же?</span></h2>
+            <p class="want__sub">
+              30 минут разбора — и вы знаете, где остывают ваши лиды и что даст
+              ИИ-менеджер именно в вашей воронке. Демо покажем до оплаты.
+            </p>
+            <p class="mono-note">[РАЗБОР: 30 МИН / БЕСПЛАТНО / БЕЗ ОБЯЗАТЕЛЬСТВ]</p>
+          </div>
+          <a class="btn btn-acid" href="/#zayavka" data-magnetic>Забрать бесплатный разбор <span class="arr" aria-hidden="true">→</span></a>
+        </div>
+
+        <nav class="case-nav" aria-label="Навигация по кейсам">
+          <a class="case-nav__link" href="/cases/barbershop">
+            <span class="case-nav__dir">← Предыдущий кейс</span>
+            <span class="case-nav__name">Барбершоп «Браво»</span>
+          </a>
+          <a class="case-nav__link case-nav__link--next" href="/cases/autoservice">
+            <span class="case-nav__dir">Следующий кейс →</span>
+            <span class="case-nav__name">Автосервис «Графит»</span>
+          </a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ ФУТЕР ============ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a class="nav__logo" href="/">МАСТЕРСКАЯ<span class="acid">*</span>БИЗНЕСА</a>
+          <p>Собираем машины продаж из сайтов, ботов и ИИ. Для малого бизнеса, который хочет расти, а не разбираться в технологиях.</p>
+        </div>
+        <div class="footer__col">
+          <p class="footer__head">Навигация</p>
+          <ul>
+            <li><a class="footer__link" href="/services">Услуги</a></li>
+            <li><a class="footer__link" href="/cases">Кейсы</a></li>
+            <li><a class="footer__link" href="/about">О нас</a></li>
+            <li><a class="footer__link" href="/#zayavka">Оставить заявку</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <p class="footer__head">Контакты</p>
+          <ul>
+            <li><a class="footer__link" href="https://t.me/masterskaya_biz" target="_blank" rel="noopener">Telegram: @masterskaya_biz</a></li>
+            <li><a class="footer__link" href="mailto:hello@masterskaya.biz">hello@masterskaya.biz</a></li>
+            <li><a class="footer__link" href="https://t.me/masterskaya_channel" target="_blank" rel="noopener">Telegram-канал</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer__wordmark" aria-hidden="true">Мастерская</p>
+      <div class="footer__bottom">
+        <span>© <span data-year>2026</span> Мастерская Бизнеса</span>
+        <span>
+          <a href="/privacy">Политика конфиденциальности</a>
+          &nbsp;·&nbsp;
+          <a href="/terms">Оферта</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/vendor/gsap.min.js"></script>
+  <script src="/assets/js/vendor/ScrollTrigger.min.js"></script>
+  <script src="/assets/js/main.js"></script>
+</body>
+</html>

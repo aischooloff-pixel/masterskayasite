@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Оферта — Мастерская Бизнеса</title>
+  <meta name="description" content="Рамочная публичная оферта «Мастерской Бизнеса» на услуги разработки: порядок заказа (заявка → разбор → демо → договор), оплата этапами, приёмка работ и ответственность сторон.">
+  <meta property="og:title" content="Оферта — Мастерская Бизнеса">
+  <meta property="og:description" content="Как мы работаем по документам: демо до оплаты, оплата этапами, приёмка по каждому этапу. Рамочные условия — здесь, конкретика — в договоре.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="preload" href="/assets/fonts/unbounded-cyrillic-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/golos-text-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <style>
+    /* ---------- Страничные стили: /terms (юридическая проза) ---------- */
+
+    /* Порядок заказа: 4 шага вместо 5 */
+    .steps--4 { grid-template-columns: repeat(4, 1fr); }
+    @media (max-width: 1000px) {
+      .steps--4 { grid-template-columns: 1fr; }
+    }
+
+    /* Юридическая проза */
+    .legal { max-width: 72ch; }
+    .legal h2 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1rem, 1.7vw, 1.3rem);
+      line-height: 1.3;
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+      margin: clamp(44px, 6vw, 72px) 0 18px;
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+    }
+    .legal h2:first-child { margin-top: 0; }
+    .legal h2 .n {
+      font-family: var(--font-mono);
+      font-weight: 500;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      color: var(--acid);
+      flex-shrink: 0;
+    }
+    .legal p {
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.7;
+      margin-bottom: 14px;
+    }
+    .legal strong { color: var(--text); font-weight: 500; }
+    .legal ul { margin: 4px 0 18px; display: grid; gap: 10px; }
+    .legal li {
+      position: relative;
+      padding-left: 24px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.65;
+    }
+    .legal li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.72em;
+      width: 10px;
+      height: 1px;
+      background: var(--acid);
+    }
+    .legal a {
+      color: var(--text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: rgba(168, 255, 59, 0.5);
+      transition: color var(--t-fast);
+    }
+    .legal a:hover { color: var(--acid); }
+
+    /* Заглушки реквизитов [УКАЗАТЬ] */
+    .ph {
+      font-family: var(--font-mono);
+      font-size: 0.86em;
+      color: var(--acid);
+      background: rgba(168, 255, 59, 0.07);
+      border: 1px dashed rgba(168, 255, 59, 0.45);
+      padding: 1px 7px;
+    }
+
+    /* Блок реквизитов исполнителя */
+    .legal-req {
+      margin-top: 24px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      padding: clamp(20px, 2.6vw, 32px);
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      line-height: 2.1;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+    .legal-req__head {
+      color: var(--dim);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 12px;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    /* Версия документа */
+    .legal-version {
+      max-width: 72ch;
+      margin-top: clamp(48px, 6vw, 80px);
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 32px;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-box" aria-hidden="true"></div>
+
+  <!-- ============ НАВИГАЦИЯ ============ -->
+  <header class="nav">
+    <div class="container nav__inner">
+      <a class="nav__logo" href="/" aria-label="Мастерская Бизнеса — на главную">
+        МАСТЕРСКАЯ<span class="acid">*</span>БИЗНЕСА
+      </a>
+      <nav class="nav__links" aria-label="Основная навигация">
+        <a class="nav__link" href="/services">Услуги</a>
+        <a class="nav__link" href="/cases">Кейсы</a>
+        <a class="nav__link" href="/about">О нас</a>
+        <a class="btn btn-acid nav__cta" href="/#zayavka">Бесплатный разбор</a>
+      </nav>
+      <button class="nav__burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Мобильное меню -->
+  <div class="mobile-menu" id="mobile-menu">
+    <nav aria-label="Мобильная навигация">
+      <a class="mobile-menu__link" href="/services"><span class="idx">01</span>Услуги</a>
+      <a class="mobile-menu__link" href="/cases"><span class="idx">02</span>Кейсы</a>
+      <a class="mobile-menu__link" href="/about"><span class="idx">03</span>О нас</a>
+      <a class="mobile-menu__link" href="/#zayavka"><span class="idx">04</span>Контакты</a>
+    </nav>
+    <div class="mobile-menu__foot">
+      <a class="btn btn-acid" href="/#zayavka">Забрать бесплатный разбор</a>
+      <p class="mono-note">TELEGRAM: @masterskaya_biz</p>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- ============ PAGE HEAD ============ -->
+    <div class="page-head container">
+      <nav class="page-head__crumbs" aria-label="Хлебные крошки">
+        <a href="/">Главная</a>
+        <span class="sep" aria-hidden="true">—</span>
+        <span class="cur">Оферта</span>
+      </nav>
+      <h1 class="page-head__title reveal">Публичная <span class="acid">оферта</span></h1>
+      <p class="page-head__lead lead reveal" data-delay="0.1">
+        Рамочные условия, на которых мы делаем сайты, ботов и ИИ-автоматизацию.
+        Здесь — общий порядок: <strong>заявка, разбор, демо до оплаты, договор и оплата этапами</strong>.
+        Конкретный состав работ, сроки и цена фиксируются в договоре по вашему проекту.
+      </p>
+    </div>
+
+    <!-- ============ 01 ПОРЯДОК ============ -->
+    <section class="section">
+      <div class="container">
+        <div class="sec-head">
+          <p class="sec-tag">01 — Порядок</p>
+          <h2 class="sec-title reveal">От заявки до <span class="acid">договора</span></h2>
+        </div>
+        <div class="steps steps--4" data-stagger>
+          <div class="step">
+            <span class="step__num" aria-hidden="true">01</span>
+            <h3 class="step__name">Заявка</h3>
+            <p class="step__text">Форма на сайте или сообщение в Telegram. Ни к чему не обязывает — это просто «давайте поговорим».</p>
+          </div>
+          <div class="step">
+            <span class="step__num" aria-hidden="true">02</span>
+            <h3 class="step__name">Разбор</h3>
+            <p class="step__text">30 минут онлайн: задача, сроки, бюджет. Бесплатно. По итогам — предложение с составом работ.</p>
+          </div>
+          <div class="step">
+            <span class="step__num" aria-hidden="true">03</span>
+            <h3 class="step__name">Демо</h3>
+            <p class="step__text">Работающий прототип до оплаты. Смотрите, щёлкаете, решаете. Не понравилось — расходимся без счёта.</p>
+          </div>
+          <div class="step">
+            <span class="step__num" aria-hidden="true">04</span>
+            <h3 class="step__name">Договор и этапы</h3>
+            <p class="step__text">Подписываем договор с объёмом и сроками. Платите за закрытый этап, а не «100% вперёд».</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 02 ПОЛНЫЙ ТЕКСТ ============ -->
+    <section class="section">
+      <div class="container">
+        <div class="sec-head">
+          <p class="sec-tag">02 — Полный текст</p>
+          <h2 class="sec-title reveal">Условия <span class="outline">по пунктам</span></h2>
+        </div>
+
+        <div class="legal">
+          <h2><span class="n">1.</span>Общие положения</h2>
+          <!-- TODO: заполнить реальными реквизитами исполнителя -->
+          <p>
+            Настоящий документ — рамочная публичная оферта (ст. 437 ГК РФ)
+            <strong>ИП <span class="ph">[УКАЗАТЬ ФИО]</span>, ИНН <span class="ph">[УКАЗАТЬ]</span></strong>
+            (далее — Исполнитель) на оказание услуг по разработке цифровых продуктов
+            для физических и юридических лиц (далее — Заказчик).
+          </p>
+          <p>
+            Оферта рамочная: она описывает общий порядок работы. Конкретный перечень работ,
+            сроки, стоимость и этапы по каждому проекту стороны фиксируют в договоре,
+            приложении или счёте (далее — Договор), которые имеют приоритет над текстом оферты.
+          </p>
+
+          <h2><span class="n">2.</span>Предмет</h2>
+          <p>Исполнитель оказывает услуги по разработке и сопровождению:</p>
+          <ul>
+            <li>сайтов: визитки, лендинги, многостраничные сайты;</li>
+            <li>Telegram-ботов: запись, заявки, автоворонки;</li>
+            <li>ИИ-автоматизации: ИИ-менеджеры, автоответы, обработка заявок;</li>
+            <li>абонентского обслуживания: поддержка, правки, мониторинг работающих систем.</li>
+          </ul>
+          <p>
+            Состав и цены форматов опубликованы на странице <a href="/services">«Услуги»</a>.
+            Цены на сайте — ориентир для старта разговора; обязательной является цена,
+            зафиксированная в Договоре.
+          </p>
+
+          <h2><span class="n">3.</span>Порядок заказа</h2>
+          <p>Работа начинается по схеме, описанной в разделе «От заявки до договора»:</p>
+          <ul>
+            <li><strong>Заявка.</strong> Заказчик оставляет имя и контакт через форму на Сайте или пишет в Telegram. Заявка ни к чему не обязывает.</li>
+            <li><strong>Разбор.</strong> Бесплатный созвон до 30 минут: Исполнитель выясняет задачу и предлагает состав решения. Разбор не создаёт обязательств ни для одной из сторон.</li>
+            <li><strong>Демо.</strong> До первой оплаты Исполнитель показывает работающий прототип или детальный макет решения. Демо остаётся собственностью Исполнителя до заключения Договора.</li>
+            <li><strong>Договор и этапы.</strong> Стороны подписывают Договор с перечнем работ, сроками и разбивкой на этапы. Акцептом оферты считается подписание Договора и/или оплата первого этапа по выставленному счёту.</li>
+          </ul>
+
+          <h2><span class="n">4.</span>Стоимость и оплата</h2>
+          <ul>
+            <li>оплата производится <strong>этапами</strong>, состав и цена каждого этапа фиксируются в Договоре;</li>
+            <li>этап начинается после поступления оплаты за него, если Договором не согласовано иное;</li>
+            <li>схема «100% предоплата за весь проект» не применяется;</li>
+            <li>стоимость, зафиксированная в Договоре, не меняется в ходе этапа; работы сверх согласованного объёма оформляются отдельным приложением;</li>
+            <li>расчёты — безналичные, по реквизитам из раздела 9.</li>
+          </ul>
+
+          <h2><span class="n">5.</span>Приёмка работ</h2>
+          <ul>
+            <li>по завершении этапа Исполнитель передаёт результат и демонстрирует его работу;</li>
+            <li>у Заказчика есть <strong>5 рабочих дней</strong> на проверку и мотивированные замечания;</li>
+            <li>замечания в рамках согласованного объёма Исполнитель устраняет без доплаты;</li>
+            <li>если в срок проверки замечания не поступили, этап считается принятым;</li>
+            <li>пожелания за пределами согласованного объёма («а давайте ещё…») — это новые работы: оцениваются и оформляются отдельно.</li>
+          </ul>
+
+          <h2><span class="n">6.</span>Обязанности сторон</h2>
+          <p><strong>Исполнитель обязуется:</strong></p>
+          <ul>
+            <li>выполнять работы в объёме и сроки, зафиксированные в Договоре;</li>
+            <li>предупреждать о рисках и задержках сразу, а не в день дедлайна;</li>
+            <li>передать Заказчику доступы и инструкции к результату работ.</li>
+          </ul>
+          <p><strong>Заказчик обязуется:</strong></p>
+          <ul>
+            <li>предоставлять материалы (тексты, логотипы, доступы) в согласованные сроки;</li>
+            <li>давать обратную связь по промежуточным результатам в срок проверки;</li>
+            <li>оплачивать этапы в порядке, установленном Договором.</li>
+          </ul>
+          <p>
+            Задержка материалов или обратной связи со стороны Заказчика сдвигает сроки
+            на время задержки.
+          </p>
+
+          <h2><span class="n">7.</span>Ответственность</h2>
+          <ul>
+            <li>ответственность Исполнителя ограничена суммой, фактически оплаченной Заказчиком за этап, к которому относится претензия;</li>
+            <li>Исполнитель не отвечает за содержание материалов Заказчика и последствия их публикации;</li>
+            <li>Исполнитель не отвечает за сбои сторонних платформ и сервисов (Telegram, хостинг, платёжные системы, ИИ-провайдеры), но помогает устранять их последствия в рамках поддержки;</li>
+            <li>Исполнитель не гарантирует конкретный объём продаж или заявок: результат зависит в том числе от продукта, цен и рекламы Заказчика;</li>
+            <li>стороны освобождаются от ответственности при форс-мажоре на время его действия.</li>
+          </ul>
+
+          <h2><span class="n">8.</span>Права на результат</h2>
+          <ul>
+            <li>после полной оплаты этапа исключительные права на его результат переходят Заказчику, если Договором не согласовано иное;</li>
+            <li>инструменты, библиотеки и наработки общего назначения остаются у Исполнителя;</li>
+            <li>Исполнитель вправе упоминать проект в портфолио и кейсах без раскрытия коммерческой тайны; Заказчик может запретить это в Договоре.</li>
+          </ul>
+
+          <h2><span class="n">9.</span>Персональные данные</h2>
+          <p>
+            Данные из формы заявки обрабатываются по
+            <a href="/privacy">Политике конфиденциальности</a> в соответствии
+            со 152-ФЗ: только для связи по заявке и исполнения Договора.
+          </p>
+
+          <h2><span class="n">10.</span>Срок действия и изменения</h2>
+          <p>
+            Оферта действует с момента публикации на этой странице бессрочно. Исполнитель
+            вправе изменять оферту; новая редакция применяется к Договорам, заключённым
+            после её публикации. Для действующих Договоров сохраняются условия редакции,
+            действовавшей на момент акцепта.
+          </p>
+          <p>
+            Споры стороны сначала решают переговорами; претензионный срок ответа —
+            10 рабочих дней. При недостижении согласия спор передаётся в суд
+            по правилам подсудности, установленным законодательством РФ.
+          </p>
+
+          <h2><span class="n">11.</span>Реквизиты исполнителя</h2>
+          <!-- TODO: заполнить реальными реквизитами исполнителя -->
+          <div class="legal-req">
+            <span class="legal-req__head">// Исполнитель</span>
+            ИП <span class="ph">[УКАЗАТЬ ФИО]</span><br>
+            ИНН: <span class="ph">[УКАЗАТЬ]</span><br>
+            ОГРНИП: <span class="ph">[УКАЗАТЬ]</span><br>
+            Расчётный счёт: <span class="ph">[УКАЗАТЬ]</span><br>
+            E-mail: hello@masterskaya.biz<br>
+            Telegram: @masterskaya_biz
+          </div>
+        </div>
+
+        <div class="legal-version" aria-label="Версия документа">
+          <span>[ДОКУМЕНТ: ПУБЛИЧНАЯ ОФЕРТА — РЕД. 1.0]</span>
+          <span>[ДАТА ПУБЛИКАЦИИ: УКАЗАТЬ]</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 03 CTA ============ -->
+    <section class="section">
+      <div class="container">
+        <div class="sec-head">
+          <p class="sec-tag">03 — Старт</p>
+          <h2 class="sec-title reveal">Договор — потом. Сначала <span class="acid">разбор</span></h2>
+        </div>
+        <p class="lead reveal">
+          Никто не подписывает документы на первом созвоне. Оставьте заявку — за 30 минут
+          покажем, где ваша система теряет клиентов и что с этим делать. Демо — до оплаты.
+        </p>
+        <div class="reveal" data-delay="0.1" style="margin-top: clamp(28px, 4vw, 44px); display: flex; gap: 16px; flex-wrap: wrap;">
+          <a class="btn btn-acid" href="/#zayavka" data-magnetic>Забрать бесплатный разбор <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="/services" data-magnetic>Услуги и цены</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ ФУТЕР ============ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a class="nav__logo" href="/">МАСТЕРСКАЯ<span class="acid">*</span>БИЗНЕСА</a>
+          <p>Собираем машины продаж из сайтов, ботов и ИИ. Для малого бизнеса, который хочет расти, а не разбираться в технологиях.</p>
+        </div>
+        <div class="footer__col">
+          <p class="footer__head">Навигация</p>
+          <ul>
+            <li><a class="footer__link" href="/services">Услуги</a></li>
+            <li><a class="footer__link" href="/cases">Кейсы</a></li>
+            <li><a class="footer__link" href="/about">О нас</a></li>
+            <li><a class="footer__link" href="/#zayavka">Оставить заявку</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <p class="footer__head">Контакты</p>
+          <ul>
+            <li><a class="footer__link" href="https://t.me/masterskaya_biz" target="_blank" rel="noopener">Telegram: @masterskaya_biz</a></li>
+            <li><a class="footer__link" href="mailto:hello@masterskaya.biz">hello@masterskaya.biz</a></li>
+            <li><a class="footer__link" href="https://t.me/masterskaya_channel" target="_blank" rel="noopener">Telegram-канал</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer__wordmark" aria-hidden="true">Мастерская</p>
+      <div class="footer__bottom">
+        <span>© <span data-year>2026</span> Мастерская Бизнеса</span>
+        <span>
+          <a href="/privacy">Политика конфиденциальности</a>
+          &nbsp;·&nbsp;
+          <a href="/terms">Оферта</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/vendor/gsap.min.js"></script>
+  <script src="/assets/js/vendor/ScrollTrigger.min.js"></script>
+  <script src="/assets/js/main.js"></script>
+</body>
+</html>

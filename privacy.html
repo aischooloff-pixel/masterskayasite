@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Политика конфиденциальности — Мастерская Бизнеса</title>
+  <meta name="description" content="Как «Мастерская Бизнеса» обрабатывает персональные данные: что собираем через форму заявки, зачем, сколько храним и как отозвать согласие. По 152-ФЗ, без юридического тумана.">
+  <meta property="og:title" content="Политика конфиденциальности — Мастерская Бизнеса">
+  <meta property="og:description" content="Какие данные собираем, зачем, сколько храним и как отозвать согласие. Коротко и по 152-ФЗ.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="preload" href="/assets/fonts/unbounded-cyrillic-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/golos-text-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <style>
+    /* ---------- Страничные стили: /privacy (юридическая проза) ---------- */
+    .page-head__title--doc {
+      font-size: clamp(1.8rem, 5.2vw, 4.6rem);
+      hyphens: manual;
+    }
+
+    /* Сводка «коротко» */
+    .legal-facts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(12px, 1.5vw, 20px);
+    }
+    .legal-fact {
+      border: 1px solid var(--line);
+      background: var(--card);
+      padding: clamp(20px, 2.4vw, 32px);
+      transition: border-color var(--t-base);
+    }
+    .legal-fact:hover { border-color: var(--acid); }
+    .legal-fact__k {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--acid);
+      display: block;
+      margin-bottom: 12px;
+    }
+    .legal-fact__v { color: var(--muted); font-size: 15px; line-height: 1.6; }
+    .legal-fact__v strong { color: var(--text); font-weight: 500; }
+    @media (max-width: 860px) {
+      .legal-facts { grid-template-columns: 1fr; }
+    }
+
+    /* Юридическая проза */
+    .legal { max-width: 72ch; }
+    .legal h2 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1rem, 1.7vw, 1.3rem);
+      line-height: 1.3;
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+      margin: clamp(44px, 6vw, 72px) 0 18px;
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+    }
+    .legal h2:first-child { margin-top: 0; }
+    .legal h2 .n {
+      font-family: var(--font-mono);
+      font-weight: 500;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      color: var(--acid);
+      flex-shrink: 0;
+    }
+    .legal p {
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.7;
+      margin-bottom: 14px;
+    }
+    .legal strong { color: var(--text); font-weight: 500; }
+    .legal ul { margin: 4px 0 18px; display: grid; gap: 10px; }
+    .legal li {
+      position: relative;
+      padding-left: 24px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.65;
+    }
+    .legal li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.72em;
+      width: 10px;
+      height: 1px;
+      background: var(--acid);
+    }
+    .legal a {
+      color: var(--text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: rgba(168, 255, 59, 0.5);
+      transition: color var(--t-fast);
+    }
+    .legal a:hover { color: var(--acid); }
+
+    /* Заглушки реквизитов [УКАЗАТЬ] */
+    .ph {
+      font-family: var(--font-mono);
+      font-size: 0.86em;
+      color: var(--acid);
+      background: rgba(168, 255, 59, 0.07);
+      border: 1px dashed rgba(168, 255, 59, 0.45);
+      padding: 1px 7px;
+    }
+
+    /* Блок реквизитов оператора */
+    .legal-req {
+      margin-top: 24px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      padding: clamp(20px, 2.6vw, 32px);
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      line-height: 2.1;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+    .legal-req__head {
+      color: var(--dim);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 12px;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    /* Версия документа */
+    .legal-version {
+      max-width: 72ch;
+      margin-top: clamp(48px, 6vw, 80px);
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 32px;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-box" aria-hidden="true"></div>
+
+  <!-- ============ НАВИГАЦИЯ ============ -->
+  <header class="nav">
+    <div class="container nav__inner">
+      <a class="nav__logo" href="/" aria-label="Мастерская Бизнеса — на главную">
+        МАСТЕРСКАЯ<span class="acid">*</span>БИЗНЕСА
+      </a>
+      <nav class="nav__links" aria-label="Основная навигация">
+        <a class="nav__link" href="/services">Услуги</a>
+        <a class="nav__link" href="/cases">Кейсы</a>
+        <a class="nav__link" href="/about">О нас</a>
+        <a class="btn btn-acid nav__cta" href="/#zayavka">Бесплатный разбор</a>
+      </nav>
+      <button class="nav__burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Мобильное меню -->
+  <div class="mobile-menu" id="mobile-menu">
+    <nav aria-label="Мобильная навигация">
+      <a class="mobile-menu__link" href="/services"><span class="idx">01</span>Услуги</a>
+      <a class="mobile-menu__link" href="/cases"><span class="idx">02</span>Кейсы</a>
+      <a class="mobile-menu__link" href="/about"><span class="idx">03</span>О нас</a>
+      <a class="mobile-menu__link" href="/#zayavka"><span class="idx">04</span>Контакты</a>
+    </nav>
+    <div class="mobile-menu__foot">
+      <a class="btn btn-acid" href="/#zayavka">Забрать бесплатный разбор</a>
+      <p class="mono-note">TELEGRAM: @masterskaya_biz</p>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- ============ PAGE HEAD ============ -->
+    <div class="page-head container">
+      <nav class="page-head__crumbs" aria-label="Хлебные крошки">
+        <a href="/">Главная</a>
+        <span class="sep" aria-hidden="true">—</span>
+        <span class="cur">Политика конфиденциальности</span>
+      </nav>
+      <h1 class="page-head__title page-head__title--doc reveal">Политика<br><span class="acid">конфиден&shy;циальности</span></h1>
+      <p class="page-head__lead lead reveal" data-delay="0.1">
+        Вы оставляете нам имя и контакт — мы обязаны объяснить, что с ними происходит.
+        Ниже сводка на человеческом языке и полный текст по
+        <strong>152-ФЗ «О персональных данных»</strong>. Юридическую силу имеет полный текст.
+      </p>
+    </div>
+
+    <!-- ============ 01 КОРОТКО ============ -->
+    <section class="section">
+      <div class="container">
+        <div class="sec-head">
+          <p class="sec-tag">01 — Коротко</p>
+          <h2 class="sec-title reveal">Суть на <span class="acid">трёх строках</span></h2>
+        </div>
+        <div class="legal-facts" data-stagger>
+          <div class="legal-fact">
+            <span class="legal-fact__k">[Собираем]</span>
+            <p class="legal-fact__v"><strong>Имя и контакт</strong> из формы заявки — Telegram-ник или телефон. Плюс обезличенную статистику посещений. Всё.</p>
+          </div>
+          <div class="legal-fact">
+            <span class="legal-fact__k">[Зачем]</span>
+            <p class="legal-fact__v"><strong>Чтобы ответить на вашу заявку</strong> и провести разбор. Не для рассылок «горящих акций» — их у нас нет.</p>
+          </div>
+          <div class="legal-fact">
+            <span class="legal-fact__k">[Не делаем]</span>
+            <p class="legal-fact__v"><strong>Не продаём и не передаём</strong> данные третьим лицам для рекламы. Передумали — напишите, удалим за 10 рабочих дней.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 02 ПОЛНЫЙ ТЕКСТ ============ -->
+    <section class="section">
+      <div class="container">
+        <div class="sec-head">
+          <p class="sec-tag">02 — Полный текст</p>
+          <h2 class="sec-title reveal">Политика обработки <span class="outline">персональных данных</span></h2>
+        </div>
+
+        <div class="legal">
+          <h2><span class="n">1.</span>Общие положения</h2>
+          <p>
+            Настоящая Политика определяет порядок обработки и защиты персональных данных
+            посетителей сайта «Мастерская Бизнеса» (далее — Сайт) и действует в отношении всех
+            данных, которые Оператор получает через Сайт.
+          </p>
+          <!-- TODO: заполнить реальными реквизитами оператора -->
+          <p>
+            Оператор персональных данных: <strong>ИП <span class="ph">[УКАЗАТЬ ФИО]</span>,
+            ИНН <span class="ph">[УКАЗАТЬ]</span></strong> (далее — Оператор).
+          </p>
+          <p>
+            Политика составлена в соответствии с Федеральным законом от 27.07.2006 № 152-ФЗ
+            «О персональных данных». Используя Сайт и отправляя форму заявки, вы соглашаетесь
+            с условиями этой Политики.
+          </p>
+
+          <h2><span class="n">2.</span>Какие данные мы обрабатываем</h2>
+          <p>Через форму заявки на Сайте Оператор получает только то, что вы сами вписали:</p>
+          <ul>
+            <li><strong>имя</strong> — как вы представились в поле «Ваше имя»;</li>
+            <li><strong>контакт</strong> — ник в Telegram или номер телефона из поля «Telegram или телефон».</li>
+          </ul>
+          <p>
+            Автоматически, без формы, собираются технические данные: IP-адрес, тип браузера
+            и устройства, страницы посещения, файлы cookie и данные систем веб-аналитики
+            (раздел 8). Эти данные обезличены и не привязываются к вашему имени.
+          </p>
+          <p>
+            Специальные категории данных (здоровье, убеждения и т.п.) и биометрию
+            Оператор не запрашивает и не обрабатывает.
+          </p>
+
+          <h2><span class="n">3.</span>Зачем нам эти данные</h2>
+          <p>Цели обработки — конкретные и исчерпывающие:</p>
+          <ul>
+            <li>связаться с вами по оставленной заявке в Telegram или по телефону;</li>
+            <li>провести бесплатный разбор и обсудить задачу вашего бизнеса;</li>
+            <li>подготовить и исполнить договор, если вы решите работать с нами;</li>
+            <li>по техническим данным — поддерживать работу Сайта и считать обезличенную статистику.</li>
+          </ul>
+          <p>
+            <strong>Мы не используем контакты для массовых рассылок</strong> и не передаём их
+            третьим лицам для рекламы.
+          </p>
+
+          <h2><span class="n">4.</span>Правовое основание</h2>
+          <p>
+            Основание обработки — ваше согласие (ст. 6 Закона № 152-ФЗ). Отправляя форму заявки,
+            вы даёте согласие на обработку указанных в ней данных для целей из раздела 3.
+            Согласие даётся свободно и своей волей; отправка формы без согласия невозможна,
+            но вы всегда можете написать нам напрямую в Telegram —
+            <a href="https://t.me/masterskaya_biz" target="_blank" rel="noopener">@masterskaya_biz</a>.
+          </p>
+          <p>
+            Для заключения и исполнения договора основанием также является сам договор
+            (п. 5 ч. 1 ст. 6 Закона № 152-ФЗ).
+          </p>
+
+          <h2><span class="n">5.</span>Как храним и сколько</h2>
+          <p>
+            Оператор обрабатывает данные с использованием средств автоматизации и принимает
+            организационные и технические меры для их защиты от неправомерного доступа,
+            изменения и распространения. Базы данных с персональными данными граждан РФ
+            размещаются на территории Российской Федерации.
+          </p>
+          <p>Сроки хранения:</p>
+          <ul>
+            <li>данные из заявки, по которой не заключён договор, — <strong>до 1 года</strong> с момента последнего контакта;</li>
+            <li>данные, связанные с договором, — в течение срока договора и сроков хранения, установленных законодательством;</li>
+            <li>при отзыве согласия — удаление в течение <strong>10 рабочих дней</strong> с момента обращения.</li>
+          </ul>
+
+          <h2><span class="n">6.</span>Кому данные могут передаваться</h2>
+          <p>Оператор не продаёт персональные данные. Доступ к ним могут получать только:</p>
+          <ul>
+            <li>технические подрядчики, обеспечивающие работу Сайта и связи (хостинг, сервисы аналитики, мессенджеры), — в объёме, необходимом для их функций;</li>
+            <li>государственные органы — исключительно в случаях и порядке, прямо предусмотренных законодательством РФ.</li>
+          </ul>
+
+          <h2><span class="n">7.</span>Ваши права</h2>
+          <p>Как субъект персональных данных вы вправе:</p>
+          <ul>
+            <li>запросить сведения о том, какие ваши данные мы обрабатываем;</li>
+            <li>требовать уточнения, блокирования или удаления данных;</li>
+            <li>отозвать согласие на обработку в любой момент (раздел 8);</li>
+            <li>обжаловать действия Оператора в Роскомнадзоре или в суде.</li>
+          </ul>
+          <p>
+            Запрос направляйте на <a href="mailto:hello@masterskaya.biz">hello@masterskaya.biz</a>
+            или в Telegram <a href="https://t.me/masterskaya_biz" target="_blank" rel="noopener">@masterskaya_biz</a>.
+            Отвечаем в течение 10 рабочих дней.
+          </p>
+
+          <h2><span class="n">8.</span>Отзыв согласия</h2>
+          <p>
+            Чтобы отозвать согласие, напишите на
+            <a href="mailto:hello@masterskaya.biz">hello@masterskaya.biz</a> или в
+            <a href="https://t.me/masterskaya_biz" target="_blank" rel="noopener">@masterskaya_biz</a>
+            сообщение в свободной форме — достаточно фразы «отзываю согласие на обработку данных»
+            и контакта, который вы оставляли. Мы прекратим обработку и удалим данные в течение
+            10 рабочих дней, кроме данных, которые обязаны хранить по закону, и подтвердим удаление.
+          </p>
+
+          <h2><span class="n">9.</span>Cookies и веб-аналитика</h2>
+          <p>
+            Сайт использует файлы cookie и сервисы веб-аналитики (например, Яндекс Метрику)
+            для обезличенной статистики: сколько людей заходит, с каких страниц и устройств.
+            Эти данные не позволяют установить вашу личность.
+          </p>
+          <p>
+            Cookies можно отключить в настройках браузера — Сайт продолжит работать,
+            включая форму заявки.
+          </p>
+
+          <h2><span class="n">10.</span>Изменения политики</h2>
+          <p>
+            Оператор может обновлять Политику. Новая редакция публикуется на этой странице
+            и действует с момента публикации. Дата актуальной редакции указана внизу страницы.
+            Существенные изменения не имеют обратной силы для уже собранных данных.
+          </p>
+
+          <h2><span class="n">11.</span>Реквизиты оператора</h2>
+          <!-- TODO: заполнить реальными реквизитами оператора -->
+          <div class="legal-req">
+            <span class="legal-req__head">// Оператор персональных данных</span>
+            ИП <span class="ph">[УКАЗАТЬ ФИО]</span><br>
+            ИНН: <span class="ph">[УКАЗАТЬ]</span><br>
+            ОГРНИП: <span class="ph">[УКАЗАТЬ]</span><br>
+            E-mail: hello@masterskaya.biz<br>
+            Telegram: @masterskaya_biz
+          </div>
+        </div>
+
+        <div class="legal-version" aria-label="Версия документа">
+          <span>[ДОКУМЕНТ: ПОЛИТИКА ПДН — РЕД. 1.0]</span>
+          <span>[ДАТА ПУБЛИКАЦИИ: УКАЗАТЬ]</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 03 CTA ============ -->
+    <section class="section">
+      <div class="container">
+        <div class="sec-head">
+          <p class="sec-tag">03 — Вопросы</p>
+          <h2 class="sec-title reveal">Вопрос про ваши <span class="acid">данные?</span></h2>
+        </div>
+        <p class="lead reveal">
+          Напишите — ответим по-человечески, без отсылок «см. пункт 4.2.1».
+          А если пришли за системой продаж, начните с бесплатного разбора.
+        </p>
+        <div class="reveal" data-delay="0.1" style="margin-top: clamp(28px, 4vw, 44px); display: flex; gap: 16px; flex-wrap: wrap;">
+          <a class="btn btn-acid" href="/#zayavka" data-magnetic>Забрать бесплатный разбор <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="mailto:hello@masterskaya.biz" data-magnetic>hello@masterskaya.biz</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ ФУТЕР ============ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a class="nav__logo" href="/">МАСТЕРСКАЯ<span class="acid">*</span>БИЗНЕСА</a>
+          <p>Собираем машины продаж из сайтов, ботов и ИИ. Для малого бизнеса, который хочет расти, а не разбираться в технологиях.</p>
+        </div>
+        <div class="footer__col">
+          <p class="footer__head">Навигация</p>
+          <ul>
+            <li><a class="footer__link" href="/services">Услуги</a></li>
+            <li><a class="footer__link" href="/cases">Кейсы</a></li>
+            <li><a class="footer__link" href="/about">О нас</a></li>
+            <li><a class="footer__link" href="/#zayavka">Оставить заявку</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <p class="footer__head">Контакты</p>
+          <ul>
+            <li><a class="footer__link" href="https://t.me/masterskaya_biz" target="_blank" rel="noopener">Telegram: @masterskaya_biz</a></li>
+            <li><a class="footer__link" href="mailto:hello@masterskaya.biz">hello@masterskaya.biz</a></li>
+            <li><a class="footer__link" href="https://t.me/masterskaya_channel" target="_blank" rel="noopener">Telegram-канал</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer__wordmark" aria-hidden="true">Мастерская</p>
+      <div class="footer__bottom">
+        <span>© <span data-year>2026</span> Мастерская Бизнеса</span>
+        <span>
+          <a href="/privacy">Политика конфиденциальности</a>
+          &nbsp;·&nbsp;
+          <a href="/terms">Оферта</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/vendor/gsap.min.js"></script>
+  <script src="/assets/js/vendor/ScrollTrigger.min.js"></script>
+  <script src="/assets/js/main.js"></script>
+</body>
+</html>
